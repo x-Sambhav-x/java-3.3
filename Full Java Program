@@ -1,0 +1,69 @@
+// Person.java
+class Person {
+    protected String name;
+    protected int age;
+
+    public Person(String name, int age) {
+        this.name = name;
+        this.age = age;
+    }
+
+    public void displayInfo() {
+        System.out.println("Name: " + name);
+        System.out.println("Age: " + age);
+    }
+}
+
+// Student.java
+class Student extends Person {
+    private int grade;
+
+    public Student(String name, int age, int grade) {
+        super(name, age); // Call to Person constructor
+        this.grade = grade;
+    }
+
+    @Override
+    public void displayInfo() {
+        super.displayInfo(); // Reuse Person display
+        System.out.println("Grade: " + grade);
+    }
+}
+
+// Teacher.java
+class Teacher extends Person {
+    private String subject;
+
+    public Teacher(String name, int age, String subject) {
+        super(name, age);
+        this.subject = subject;
+    }
+
+    @Override
+    public void displayInfo() {
+        super.displayInfo();
+        System.out.println("Subject: " + subject);
+    }
+}
+
+// Main.java
+public class PersonHierarchyDemo {
+    public static void main(String[] args) {
+        Student student = new Student("Sambhav", 20, 12);
+        Teacher teacher = new Teacher("Dr. Mehta", 45, "Physics");
+
+        System.out.println("=== Student Details ===");
+        student.displayInfo();
+
+        System.out.println("\n=== Teacher Details ===");
+        teacher.displayInfo();
+
+        // Demonstrating Polymorphism
+        System.out.println("\n=== Polymorphism Demo ===");
+        Person p1 = new Student("Riya", 19, 11);
+        Person p2 = new Teacher("Mr. Sharma", 50, "Maths");
+
+        p1.displayInfo(); // Calls Student's displayInfo()
+        p2.displayInfo(); // Calls Teacher's displayInfo()
+    }
+}
